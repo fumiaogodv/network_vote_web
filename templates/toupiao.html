@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>toupiaoweb</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+{% if message %}
+<div style="color: red; font-weight: bold;">
+    {{ message }}
+</div>
+{% endif %}
+
+<form method="post">
+    <label for="name">name</label>
+    <input type="text" id="name" name="name" placeholder="enter"><br>
+
+    <label for="telephomenum">telephomenum</label>
+    <input type="text" id="telephomenum" name="telephomenum"><br>
+
+    <label for="quesitionone">question_one</label>
+    <input type="text" id="quesitionone" name="quesitionone"><br>
+
+    <label for="favorite_game">favorite_game</label>
+    <select id="favorite_game" name="favorite_game">
+        <option value="sekiro">sekiro</option>
+        <option value="red2">red2</option>
+        <option value="ghost">ghost</option>
+    </select>
+    <br>
+
+    <label >最喜欢的电影</label>
+    <label>
+        <input type="checkbox" name="favorite_movie" value="spirit">海盗
+    </label>
+    <label>
+        <input type="checkbox" name="favorite_movie" value="hole">肖申克的救赎
+    </label>
+    <label>
+        <input type="checkbox" name="favorite_movie" value="greenbood">绿皮书
+    </label>
+    <br>
+
+    <label for="passwords">passwords</label>
+    <input type="password" id="passwords" name="passwords"><br>
+
+    <label for="email">email</label>
+    <input type="email"id="email"name="email"><br>
+
+    <label for="num">num</label>
+    <input type="number"id="num"name="num"min="0"max="120"><br>
+
+    <label for="birthdate">birthdate</label>
+    <input type="date"id="birthdate"name="birthdate"><br>
+
+    <label for="metting">metting</label>
+    <input type="time"id="metting"name="metting"><br>
+
+    <label>Grend:</label>
+    <label for="female">female</label>
+    <input type="radio"id="female" name="gender"value="female">
+    <label for="male">male</label>
+    <input type="radio"id="male"name="gender"value="male"><br>
+
+    <label for="messages">messages </label>
+    <textarea id="messages"name="messages"rows="4"cols="30"></textarea><br>
+
+    {#第四次新加了密码框,邮件框,性别框,单选框,长文本框,年龄框,日期框,时间框#}
+
+
+
+
+
+
+    <input type="submit" value="enter">
+</form>
+</body>
+</html>

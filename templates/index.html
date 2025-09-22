@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>投票结果</title>
+</head>
+<body>
+    <h1>投票结果</h1>
+
+    {% if item %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>电话</th>
+                <th>问题一回答</th>
+                <th>最喜欢的游戏</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>写的日期</th>
+                <th>写的时间</th>
+                <th>自我介绍</th>
+                <th>密码</th>
+                <th>邮箱地址</th>
+                <th>最喜欢的电影</th>
+            </tr>
+            {% for i in item %}
+           <tr>
+    <td>{{ i.id }}</td>
+    <td>{{ i.name }}</td>
+    <td>{{ i.telephomenum }}</td>
+    <td>{{ i.quesitionone }}</td>
+    <td>{{ i.favorite_game }}</td>
+    <td>{{i.num}}</td>
+    <td>{{i.gender}}</td>
+    <td>{{i.birthdate}}</td>
+    <td>{{i.day_time}}</td>
+    <td>{{i.messages}}</td>
+    <td>{{i.passwords}}</td>
+    <td>{{i.email}}</td>
+    <td>
+        {% if i.favorite_movie %}       {# 第二次的修改ia,实现了迭代器里的迭代#}
+            {% for movie in i.favorite_movie.split(',') %}
+                {{ movie }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        {% else %}
+            无
+        {% endif %}
+    </td>
+</tr>
+
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>目前还没有投票记录。</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('toupiao_page') }}">去投票</a></p>
+</body>
+</html>
